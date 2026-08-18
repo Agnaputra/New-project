@@ -1,0 +1,7 @@
+"use client";
+import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { ProductCard } from "@/components/ProductCard";
+import { products } from "@/lib/products";
+const filters=["All coffee","Filter Based","Espresso Based","Grand Reserve","Fruity","Floral","Chocolaty","Nutty","Sweet"];
+export default function CatalogPage(){const search=useSearchParams();const initial=search.get("type")==="filter"?"Filter Based":search.get("type")==="espresso"?"Espresso Based":search.get("type")==="reserve"?"Grand Reserve":"All coffee";const [active,setActive]=useState(initial);const visible=useMemo(()=>active==="All coffee"?products:products.filter(product=>product.category===active||product.notes.includes(active)),[active]);return <main className="shell py-14"><p className="eyebrow">The coffee index</p><h1 className="mt-3 font-display text-7xl">Choose your ritual.</h1><div className="my-10 flex flex-wrap gap-2 border-y border-roastery-dark/15 py-4">{filters.map(filter=><button onClick={()=>setActive(filter)} key={filter} className={`border px-3 py-1.5 text-xs transition ${active===filter?"border-roastery-dark bg-roastery-dark text-white":"border-roastery-dark/20 hover:bg-roastery-dark hover:text-white"}`}>{filter}</button>)}</div><p className="mb-5 text-xs text-roastery-muted">{visible.length} coffees in this selection</p><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{visible.map(product=><ProductCard key={product.id} product={product}/>)}</div></main>}

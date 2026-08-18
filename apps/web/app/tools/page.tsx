@@ -1,0 +1,3 @@
+import { BrewCalculator } from "@/components/BrewCalculator";
+import Link from "next/link";
+export default function ToolsPage(){return <main className="shell grid gap-12 py-14 md:grid-cols-[.8fr_1.2fr]"><section><p className="eyebrow">Tools</p><h1 className="mt-3 font-display text-7xl font-semibold uppercase leading-[.75]">Brew with<br/>a starting point.</h1><p className="mt-8 max-w-sm text-sm leading-7 text-roastery-muted">Choose your dose and ratio. The calculator updates the water amount instantly as you adjust either control.</p><div className="mt-10 border-t border-roastery-rule pt-6"><Link href="/brewguide" className="text-sm font-semibold underline underline-offset-4">Read the brew guide →</Link></div></section><BrewCalculator /></main>}

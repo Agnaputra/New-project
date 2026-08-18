@@ -1,0 +1,6 @@
+{
+  "name": "52-coffee-roastery",
+  "private": true,
+  "workspaces": ["apps/web"],
+  "scripts": { "dev": "npm run dev --workspace=@52coffee/web", "build": "npm run build --workspace=@52coffee/web" }
+}

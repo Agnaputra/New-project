@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color: #162638; background: #F7F6F0; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #F7F6F0; font-family: var(--font-sans), sans-serif; }
+button, input { font: inherit; }
+::selection { color: #162638; background: #76C6C6; }
+@layer components {
+  .eyebrow { @apply font-mono text-[10px] uppercase tracking-[0.12em] text-roastery-muted; }
+  .shell { @apply mx-auto w-full max-w-[1440px] px-5 md:px-10; }
+  .button-primary { @apply inline-flex items-center justify-center bg-roastery-caramel px-5 py-3 text-sm font-semibold text-roastery-dark transition hover:bg-roastery-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roastery-caramel; }
+  .button-secondary { @apply inline-flex items-center justify-center border border-current px-5 py-3 text-sm font-semibold transition hover:bg-roastery-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roastery-caramel; }
+  .navy-grid { background-image: radial-gradient(rgba(118,198,198,.24) 1px, transparent 1.2px); background-size: 28px 28px; }
+  @media (prefers-reduced-motion: no-preference) { .signal-line { animation: scan 5s ease-in-out infinite; } }
+  @keyframes scan { 50% { transform: translateX(32px); opacity: .45; } }
+}

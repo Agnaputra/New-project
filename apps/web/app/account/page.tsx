@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function Account(){return <main className="shell py-14"><p className="eyebrow">Account</p><h1 className="mt-3 font-display text-7xl font-semibold uppercase leading-[.75]">Your coffee<br/>profile.</h1><p className="mt-8 max-w-md text-sm leading-7 text-roastery-muted">Account sign-in can be connected to your authentication provider. Meanwhile, your cart remains saved in this browser.</p><Link href="/catalog" className="button-primary mt-8">Browse coffee</Link></main>}
